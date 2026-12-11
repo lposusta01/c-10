@@ -1,25 +1,19 @@
 
-# Interactive System
-
-> Remove the instructions in block quotes before you submit.
-
-> Design, build, program, and test an Arduino-powered system that allows a user to control its behavior and receive meaningful feedback. Your system must have at least one intentional user input, two distinct states or operating modes, and at least one output device. Complete this README as you work. Keep your planning, testing evidence, and link to your video demonstration here.
+# Faux-polyphonic arpeggiated synth
 
 ## 1. System purpose
 
-- **Problem and real-world context:** TODO
-- **Target audience:** TODO
-- **What will the user do to interact with your system?** TODO
-- **How will the system respond, and why is that response useful or engaging?** TODO
+- **Problem and real-world context:** DIY means of playing melodies
+- **Target audience:** Musicians
+- **What will the user do to interact with your system?** Press buttons corresponding to the appropriate notes
+- **How will the system respond, and why is that response useful or engaging?** By playing the appropriate note, which allows the user to play any tune of their choosing.
 
 ## 2. System design
 
 ### System diagram
 
-> Replace the TODOs with your own system details. Show how the user provides input, how the Arduino interprets that input and tracks the current state, and how the system provides feedback to the user. You may use a diagram or the simple flow below.
-
 ```text
-User input (TODO) → Arduino processing and state (TODO) → User feedback/output (TODO)
+User presses one or more buttons → Pressed buttons are compiled into an array → The array is read by the arduino, and any buttons marked as "pressed" cause the corresponding tones to be played in rapid succession for a small amount of time, giving the impression of simultaneous playback.
 ```
 
 ### Inputs and outputs
@@ -28,9 +22,8 @@ User input (TODO) → Arduino processing and state (TODO) → User feedback/outp
 
 | Device | Input or output | Arduino pin(s) | Analog or digital? |
 | --- | --- | --- | --- |
-| TODO | User input | TODO | TODO |
-| TODO | Output / feedback | TODO | TODO |
-| TODO | Additional input or output (if used) | TODO | TODO |
+| Leftmost Button | User input | 2 | Digital |
+| Piezo buzzer | Output / feedback | A5 | Digital |
 
 ### Decision table
 
@@ -38,42 +31,35 @@ User input (TODO) → Arduino processing and state (TODO) → User feedback/outp
 
 | Current state / mode | User input or condition | Next state / behavior | Output / user feedback |
 | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
+| "A# Major" | Second button (A#4 key), Sixth button (D4 key), Ninth button (F4 key) | 10ms arpeggiated A#4, D4, F4 tones | A# Major chord |
+| "Middle-C" | Fourth button (C4 key) | Continuously play a C4 (middle-C) tone | Middle-C tone |
 
 ### Libraries
 
 > Identify each library your Arduino sketch uses and briefly explain what it helps the program do. Add rows as needed. If you used no libraries, write **None** for both columns.
 
 | Library | What it does in your program |
-| --- | --- |
-| TODO | TODO |
+| Tone.h | Convenient means of triggering the Piezo buzzer at exact frequency |
 
 ## 3. Circuit design
 
-> Upload a screenshot of your circuit mocked up in TinkerCAD **or** a labeled circuit diagram. Identify all components, Arduino pins, power connections, and ground connections. Save the image in your repository and update the link below to match its filename.
-
-![Circuit diagram](TODO-circuit-diagram.png)
+![Circuit diagram](circuit.png)
 
 ## 4. Testing and revision
 
-> Test your working prototype under at least **three different conditions**, including normal operation and at least one user interaction that triggers a response or state change. Predict what should happen, then document what actually happens. Test more than one operating state.
-
 | Test | User action or condition | Expected response | Actual response |
 | --- | --- | --- | --- |
-| Normal operation | TODO | TODO | TODO |
-| Input or state change | TODO | TODO | TODO |
-| Another input or condition | TODO | TODO | TODO |
+| One key pressed at a time | Single keypress | Single tone | Single tone |
+| Several keys pressed at a time | Multiple keypress | Chord/multiple tones at once | Chord/multiple tones |
+| Nothing | Nothing | Silence | Silence |
 
 ### Revisions made to the system based on testing
 
 > Describe any changes you made based on your test results and test the affected behavior again. If you made no changes, explain why.
 
-- **Revision and reason:** TODO
-- **Result after testing the revision:** TODO
+- **Revision and reason:** None
+- **Result after testing the revision:** The first working prototype met my criteria and had no issues which demanded my attention.
 
 ## 5. Video demonstration
 
-> Replace the placeholder below with a link to your video. Introduce your system's purpose and target audience, demonstrate how a user interacts with it, show at least two operating states or modes, and explain the feedback the system provides. Use on-screen text or voice-over to explain how it works.
-
-[Video demo](https://youtube.com)
+[Video demo](https://youtube.com/)
