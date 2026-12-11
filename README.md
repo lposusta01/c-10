@@ -18,16 +18,12 @@ User presses one or more buttons → Pressed buttons are compiled into an array 
 
 ### Inputs and outputs
 
-> Identify each input and output device. Add or remove rows if you need. If a device uses several pins, list them all.
-
 | Device | Input or output | Arduino pin(s) | Analog or digital? |
 | --- | --- | --- | --- |
 | Leftmost Button | User input | 2 | Digital |
 | Piezo buzzer | Output / feedback | A5 | Digital |
 
 ### Decision table
-
-> Plan at least two meaningful system states or modes. Show what puts the system in each state, what the user can do in that state, and what feedback the system provides. Add rows for additional states or important interactions. Your sketch must track the current state using a variable or another clear mechanism.
 
 | Current state / mode | User input or condition | Next state / behavior | Output / user feedback |
 | --- | --- | --- | --- |
@@ -36,9 +32,9 @@ User presses one or more buttons → Pressed buttons are compiled into an array 
 
 ### Libraries
 
-> Identify each library your Arduino sketch uses and briefly explain what it helps the program do. Add rows as needed. If you used no libraries, write **None** for both columns.
 
 | Library | What it does in your program |
+| --- | --- |
 | Tone.h | Convenient means of triggering the Piezo buzzer at exact frequency |
 
 ## 3. Circuit design
@@ -54,8 +50,6 @@ User presses one or more buttons → Pressed buttons are compiled into an array 
 | Nothing | Nothing | Silence | Silence |
 
 ### Revisions made to the system based on testing
-
-> Describe any changes you made based on your test results and test the affected behavior again. If you made no changes, explain why.
 
 - **Revision and reason:** None
 - **Result after testing the revision:** The first working prototype met my criteria and had no issues which demanded my attention.
